@@ -1,152 +1,165 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Student Management System</title>
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/responsive.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management System</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
 </head>
+
 <body>
-  <header>
-    <h1>Student Management System</h1>
-    <nav>
-      <ul>
-        <li><a href="#">Home</a></li>
-        <li><a href="#register">Register Student</a></li>
-        <li><a href="#records">Student Records</a></li>
-      </ul>
-    </nav>
-  </header>
 
-  <main class="container">
-    <section id="register" class="card">
-      <h2>Register New Student</h2>
-      <form id="studentForm">
-        <input type="hidden" id="studentId">
-        
-        <div class="form-group">
-          <label for="name">Full Name</label>
-          <input type="text" id="name" placeholder="John Doe">
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+
+            <h1>🎓 Student Management System</h1>
+
+            <nav>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#register">Register Student</a></li>
+                    <li><a href="#records">Student Records</a></li>
+                </ul>
+            </nav>
+
         </div>
+    </header>
 
-        <div class="form-group">
-          <label for="email">Email</label>
-          <input type="email" id="email" placeholder="john@example.com">
-        </div>
+    <!-- Main Content -->
+    <main class="container">
 
-        <div class="form-group">
-          <label for="phone">Phone Number</label>
-          <input type="tel" id="phone" placeholder="1234567890">
-        </div>
+        <!-- Student Registration -->
+        <section id="register" class="card">
 
-        <div class="form-group">
-          <label for="course">Course</label>
-          <select id="course">
-            <option value="">Select Course</option>
-            <option value="Computer Science">Computer Science</option>
-            <option value="Web Development">Web Development</option>
-            <option value="Data Science">Data Science</option>
-          </select>
-        </div>
+            <h2>Register Student</h2>
 
-        <button type="submit" id="saveBtn">Save Student</button>
-      </form>
-    </section>
+            <form id="studentForm">
 
-   <section id="records" class="card">
-  <h2>Student Records</h2>
-  
-  <!-- Search Bar -->
-  <div class="search-container">
-    <input 
-      type="text" 
-      id="searchInput" 
-      placeholder="Search students by name or course..." 
-      onkeyup="filterStudents()"
-    />
-  </div>
+                <input type="hidden" id="studentId">
 
-  <!-- Table -->
-  <table id="studentTable">
-    <thead>
-      <tr>
-        <th>Name</th>
-        <th>Email</th>
-        <th>Phone</th>
-        <th>Course</th>
-        <th>Actions</th>
-      </tr>
-    </thead>
-    <tbody id="studentTableBody">
-      <!-- JavaScript will insert rows here -->
-    </tbody>
-  </table>
-</section>
-  </main>
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input
+                        type="text"
+                        id="name"
+                        placeholder="Enter full name"
+                    >
+                </div>
 
-  <footer>
-    <p>&copy; 2026 Student Management System</p>
-  </footer>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Enter email"
+                    >
+                </div>
 
-  <script src="js/validation.js"></script>
-  <script src="js/student.js"></script>
-  <script src="js/app.js"></script>
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input
+                        type="tel"
+                        id="phone"
+                        placeholder="Enter phone number"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="course">Course</label>
+
+                    <select id="course">
+
+                        <option value="">Select Course</option>
+
+                        <option value="Computer Science">
+                            Computer Science
+                        </option>
+
+                        <option value="Web Development">
+                            Web Development
+                        </option>
+
+                        <option value="Data Science">
+                            Data Science
+                        </option>
+
+                        <option value="Artificial Intelligence">
+                            Artificial Intelligence
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <button type="submit" id="saveBtn">
+                    Save Student
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- Student Records -->
+        <section id="records" class="card">
+
+            <h2>Student Records</h2>
+
+            <div class="search-box">
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search by Name or Course..."
+                    oninput="handleSearch()"
+                >
+
+            </div>
+
+            <table id="studentTable">
+
+                <thead>
+
+                    <tr>
+
+                        <th>#</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Course</th>
+                        <th>Actions</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="studentTableBody">
+
+                    <!-- Student data will appear here -->
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+
+        <p>
+            © 2026 Student Management System | Git Practice Project
+        </p>
+
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/validation.js"></script>
+    <script src="js/student.js"></script>
+    <script src="js/app.js"></script>
+
 </body>
 </html>
-<section class="form-container">
-  <h2>Student Registration Form</h2>
-  
-  <form id="student-form">
-    <!-- Full Name Field -->
-    <div class="form-group">
-      <label for="fullName">Full Name</label>
-      <input 
-        type="text" 
-        id="fullName" 
-        name="fullName" 
-        placeholder="e.g. Jane Doe" 
-        required 
-      />
-    </div>
-
-    <!-- Email Field -->
-    <div class="form-group">
-      <label for="email">Email Address</label>
-      <input 
-        type="email" 
-        id="email" 
-        name="email" 
-        placeholder="e.g. jane@example.com" 
-        required 
-      />
-    </div>
-
-    <!-- Phone Field -->
-    <div class="form-group">
-      <label for="phone">Phone Number</label>
-      <input 
-        type="tel" 
-        id="phone" 
-        name="phone" 
-        placeholder="e.g. 1234567890" 
-        required 
-      />
-    </div>
-
-    <!-- Course Dropdown -->
-    <div class="form-group">
-      <label for="course">Course</label>
-      <select id="course" name="course" required>
-        <option value="" disabled selected>Select a Course</option>
-        <option value="web-development">Web Development</option>
-        <option value="data-science">Data Science</option>
-        <option value="computer-science">Computer Science</option>
-        <option value="ui-ux-design">UI/UX Design</option>
-      </select>
-    </div>
-
-    <!-- Save Button -->
-    <button type="submit" id="save-btn">Save Student</button>
-  </form>
-</section>

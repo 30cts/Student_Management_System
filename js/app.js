@@ -105,4 +105,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Initial table render
   renderTable();
+  // Function to filter students by Name OR Course
+window.handleSearch = function () {
+  const searchTerm = document.getElementById('searchInput').value.toLowerCase().trim();
+  const allStudents = manager.getStudents();
+
+  // Filter list matching Name OR Course
+  const filteredStudents = allStudents.filter(student => {
+    const nameMatch = student.name.toLowerCase().includes(searchTerm);
+    const courseMatch = student.course.toLowerCase().includes(searchTerm);
+    return nameMatch || courseMatch;
+  });
+
+  // Re-render table with filtered array
+  renderTable(filteredStudents);
+};
 });

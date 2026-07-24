@@ -36,6 +36,23 @@ nav a {
   margin: 2rem auto;
   padding: 0 1rem;
 }
+.search-box {
+  margin-bottom: 1.5rem;
+}
+
+#searchInput {
+  width: 100%;
+  padding: 0.75rem;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  outline: none;
+  transition: border-color 0.2s ease-in-out;
+}
+
+#searchInput:focus {
+  border-color: #0056b3;
+}
 
 .card {
   background: white;
