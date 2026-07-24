@@ -1,8 +1,11 @@
 document.addEventListener('DOMContentLoaded', () => {
-  const form = document.getElementById('studentForm');
+  const form = document.getElementById('studentForm') || document.getElementById('student-form');
   const tableBody = document.getElementById('studentTableBody');
 
+  // Function to render all students in the HTML table
   function renderTable() {
+    if (!tableBody) return;
+    
     tableBody.innerHTML = '';
     const students = manager.getStudents();
 
@@ -14,39 +17,50 @@ document.addEventListener('DOMContentLoaded', () => {
         <td>${student.phone}</td>
         <td>${student.course}</td>
         <td>
-          <button onclick="handleDelete('${student.id}')" style="background-color: #dc3545;">Delete</button>
+          <button onclick="handleDelete('${student.id}')" style="background-color: #dc3545; width: auto; padding: 0.4rem 0.8rem;">Delete</button>
         </td>
       `;
       tableBody.appendChild(row);
     });
   }
 
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const name = document.getElementById('name').value;
-    const email = document.getElementById('email').value;
-    const phone = document.getElementById('phone').value;
-    const course = document.getElementById('course').value;
+  // Handle Form Submission with Validation & Saving
+  if (form) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
 
-    if (validateStudentInput(name, email, phone, course)) {
-      const newStudent = {
-        id: Date.now().toString(),
-        name,
-        email,
-        phone,
-        course
-      };
+      // Get values dynamically depending on input IDs
+      const name = (document.getElementById('name') || document.getElementById('fullName'))?.value || '';
+      const email = document.getElementById('email')?.value || '';
+      const phone = document.getElementById('phone')?.value || '';
+      const course = document.getElementById('course')?.value || '';
 
-      manager.addStudent(newStudent);
-      form.reset();
-      renderTable();
-    }
-  });
+      // Run Phase 8 Validation
+      if (validateStudentInput(name, email, phone, course)) {
+        const newStudent = {
+          id: Date.now().toString(),
+          name,
+          email,
+          phone,
+          course
+        };
 
+        // Add to manager & save to localStorage
+        manager.addStudent(newStudent);
+        
+        // Reset form & update table view
+        form.reset();
+        renderTable();
+      }
+    });
+  }
+
+  // Global delete handler for the delete button
   window.handleDelete = (id) => {
     manager.deleteStudent(id);
     renderTable();
   };
 
+  // Initial table render on page load
   renderTable();
 });
