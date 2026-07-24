@@ -1,13 +1,14 @@
-function validateStudent(student){
+function validateStudentInput(name, email, phone, course) {
+  if (!name.trim() || !email.trim() || !phone.trim() || !course) {
+    alert("All fields are required!");
+    return false;
+  }
+  
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!emailPattern.test(email)) {
+    alert("Please enter a valid email address!");
+    return false;
+  }
 
-    if(student.name==="") return false;
-
-    if(student.email==="") return false;
-
-    if(student.phone==="") return false;
-
-    if(student.course==="") return false;
-
-    return true;
-
+  return true;
 }
