@@ -120,4 +120,24 @@ window.handleSearch = function () {
   // Re-render table with filtered array
   renderTable(filteredStudents);
 };
+// Universal function to display toast notifications
+function showNotification(message, type = 'success') {
+  const container = document.getElementById('toast-container');
+  if (!container) return;
+
+  const toast = document.createElement('div');
+  toast.className = `toast toast-${type}`;
+  toast.innerText = message;
+
+  container.appendChild(toast);
+
+  // Automatically remove toast element after 3 seconds
+  setTimeout(() => {
+    toast.remove();
+  }, 3000);
+}
+
+// Example usage inside your code:
+// showNotification("Student saved successfully!", "success");
+// showNotification("Student record deleted!", "danger");
 });
