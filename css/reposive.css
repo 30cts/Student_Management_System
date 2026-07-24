@@ -1,0 +1,12 @@
+@media(max-width:768px){
+
+.container{
+    width:95%;
+}
+
+table{
+    display:block;
+    overflow:auto;
+}
+
+}
