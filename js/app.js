@@ -1,15 +1,20 @@
 document.addEventListener('DOMContentLoaded', () => {
   const form = document.getElementById('studentForm') || document.getElementById('student-form');
   const tableBody = document.getElementById('studentTableBody');
+  const saveBtn = document.getElementById('saveBtn') || document.getElementById('save-btn');
+  let editingStudentId = null; // Stores ID when in edit mode
 
-  // Function to render all students in the HTML table
-  function renderTable() {
+  // 1. Render Table Rows
+  function renderTable(data = manager.getStudents()) {
     if (!tableBody) return;
-    
     tableBody.innerHTML = '';
-    const students = manager.getStudents();
 
-    students.forEach((student) => {
+    if (data.length === 0) {
+      tableBody.innerHTML = `<tr><td colspan="5" style="text-align:center;">No students found.</td></tr>`;
+      return;
+    }
+
+    data.forEach((student) => {
       const row = document.createElement('tr');
       row.innerHTML = `
         <td>${student.name}</td>
@@ -17,50 +22,87 @@ document.addEventListener('DOMContentLoaded', () => {
         <td>${student.phone}</td>
         <td>${student.course}</td>
         <td>
-          <button onclick="handleDelete('${student.id}')" style="background-color: #dc3545; width: auto; padding: 0.4rem 0.8rem;">Delete</button>
+          <div class="action-btns">
+            <button class="edit-btn" onclick="handleEdit('${student.id}')">Edit</button>
+            <button class="delete-btn" onclick="handleDelete('${student.id}')">Delete</button>
+          </div>
         </td>
       `;
       tableBody.appendChild(row);
     });
   }
 
-  // Handle Form Submission with Validation & Saving
+  // 2. Add / Edit Student Form Submit Handler
   if (form) {
     form.addEventListener('submit', (e) => {
       e.preventDefault();
 
-      // Get values dynamically depending on input IDs
-      const name = (document.getElementById('name') || document.getElementById('fullName'))?.value || '';
-      const email = document.getElementById('email')?.value || '';
-      const phone = document.getElementById('phone')?.value || '';
+      const name = (document.getElementById('name') || document.getElementById('fullName'))?.value.trim() || '';
+      const email = document.getElementById('email')?.value.trim() || '';
+      const phone = document.getElementById('phone')?.value.trim() || '';
       const course = document.getElementById('course')?.value || '';
 
-      // Run Phase 8 Validation
       if (validateStudentInput(name, email, phone, course)) {
-        const newStudent = {
-          id: Date.now().toString(),
-          name,
-          email,
-          phone,
-          course
-        };
+        if (editingStudentId) {
+          // Update existing student
+          manager.updateStudent(editingStudentId, { name, email, phone, course });
+          editingStudentId = null;
+          if (saveBtn) saveBtn.textContent = 'Save Student';
+        } else {
+          // Create new student
+          const newStudent = {
+            id: Date.now().toString(),
+            name,
+            email,
+            phone,
+            course
+          };
+          manager.addStudent(newStudent);
+        }
 
-        // Add to manager & save to localStorage
-        manager.addStudent(newStudent);
-        
-        // Reset form & update table view
         form.reset();
         renderTable();
       }
     });
   }
 
-  // Global delete handler for the delete button
-  window.handleDelete = (id) => {
-    manager.deleteStudent(id);
-    renderTable();
+  // 3. Edit Handler (Loads data into form for editing)
+  window.handleEdit = (id) => {
+    const student = manager.getStudents().find(s => s.id === id);
+    if (!student) return;
+
+    const nameInput = document.getElementById('name') || document.getElementById('fullName');
+    const emailInput = document.getElementById('email');
+    const phoneInput = document.getElementById('phone');
+    const courseInput = document.getElementById('course');
+
+    if (nameInput) nameInput.value = student.name;
+    if (emailInput) emailInput.value = student.email;
+    if (phoneInput) phoneInput.value = student.phone;
+    if (courseInput) courseInput.value = student.course;
+
+    editingStudentId = id;
+    if (saveBtn) saveBtn.textContent = 'Update Student';
   };
 
-  // Initial table render on page load
+  // 4. Delete Handler
+  window.handleDelete = (id) => {
+    if (confirm("Are you sure you want to delete this student record?")) {
+      manager.deleteStudent(id);
+      renderTable();
+    }
+  };
+
+  // 5. Search / Filter Handler
+  window.filterStudents = () => {
+    const query = document.getElementById('searchInput')?.value.toLowerCase() || '';
+    const filtered = manager.getStudents().filter(student => 
+      student.name.toLowerCase().includes(query) ||
+      student.course.toLowerCase().includes(query)
+    );
+    renderTable(filtered);
+  };
+
+  // Initial table render
   renderTable();
 });
